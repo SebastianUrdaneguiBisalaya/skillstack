@@ -6,6 +6,7 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ### Added
 - `planning` skill: idea to plan workflow with questionnaire, research, verdict, minimal product and issues, and idea, questionnaire, research and plan templates.
+- `planning` skill: research guide (limits, sources and dates, no web search, cleanup) and analysis guide (added value, product-market fit hypotheses, verdict, minimal product).
 
 ## [0.5.0] - 2026-12-04
 
