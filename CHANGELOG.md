@@ -4,6 +4,9 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Added
+- `planning` skill: idea to plan workflow with questionnaire, research, verdict, minimal product and issues, and idea, questionnaire, research and plan templates.
+
 ## [0.5.0] - 2026-12-04
 
 ### Added
