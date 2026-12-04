@@ -18,8 +18,13 @@ Turn an idea into a plan that starts small: the minimal product that already add
 4. **Analyze.** Write `plan.md` from `templates/plan.md`: added value versus the similar products, product-market fit hypotheses with cheap ways to validate them, the verdict (**build**, **do not build** or **change the approach**) with reasons, and risks and considerations. Follow `references/analysis.md`.
 5. **Scope.** Define the minimal product: the smallest set of features that already delivers the added value. Then the next stages and what is out of scope. There is no maximum number of issues, but every issue belongs to a stage, and the minimal product comes first (see "Minimal product" in `references/analysis.md`).
 6. **Clean up.** Delete every page or file downloaded during the task. Only the markdown documents stay in the plan folder.
-7. **Answer** in the chat with the summary (format below) and wait.
-8. **Issues.** Only when the user confirms, and only if the project repository exists: create the minimal product issues with the `github` skill, then write their numbers in the Issues table of `plan.md`. Without a repository, the issues stay listed in `plan.md`.
+7. **Validate.** `scripts/validate-plan.sh planning/<folder>` must pass. Fix every error it prints; never edit it to make a check pass.
+8. **Answer** in the chat with the summary (format below) and wait.
+9. **Issues.** Only when the user confirms, and only if the project repository exists: create the minimal product issues with the `github` skill, then write their numbers in the Issues table of `plan.md`. Without a repository, the issues stay listed in `plan.md`.
+
+## Scripts
+
+Run them from the project root, by the skill's relative path (for example `.claude/skills/planning/scripts/validate-plan.sh planning/<folder>`), each as its own command.
 
 ## Hard rules
 
