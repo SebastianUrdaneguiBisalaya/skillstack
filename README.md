@@ -9,6 +9,7 @@ A personal hub of agent skills, designed for my own workflow and installable int
 | Skill | What it does |
 | --- | --- |
 | `github` | Sizes a task, splits it into issues, works one branch per issue, and opens PRs that the user merges. Never merges, never adds agent attribution. |
+| `testing` | Proposes tests by relevance and, once confirmed, runs adversarial tests from an isolated context (TypeScript, Go, Rust). Writes versioned reports to `testing/`. |
 
 List them any time with `./install.sh --list`.
 
