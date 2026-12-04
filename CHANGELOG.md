@@ -4,6 +4,9 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Changed
+- `github` skill: for an approved issue, commit, push the branch and open the PR without asking. Merging stays with the user.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added
