@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fails when lines added since <base> skip or focus tests (TypeScript, Go, Rust).
+# Fails when lines added since <base> skip or focus tests (TypeScript, Go, Rust, Python).
 # Checks added lines of tracked files and whole untracked files.
 # Usage: check-skipped-tests.sh --base <ref>
 set -euo pipefail
@@ -19,6 +19,7 @@ git rev-parse --verify --quiet "$base^{commit}" >/dev/null || { echo "FAILED: un
 
 ts_re='(^|[^A-Za-z0-9_$])(describe|it|test|suite|bench)(\.[A-Za-z]+)*\.(skip|only|todo|skipIf|runIf)([^A-Za-z0-9_]|$)|(^|[^A-Za-z0-9_$.])(xit|xdescribe|xtest|fit|fdescribe)[[:space:]]*\('
 go_re='(^|[^A-Za-z0-9_])[A-Za-z_][A-Za-z0-9_]*\.(Skip|Skipf|SkipNow)\(|testing\.Short\(\)'
+py_re='@pytest\.mark\.(skip|skipif|xfail)([^A-Za-z0-9_]|$)|pytest\.(skip|xfail)\(|@(unittest\.)?(skip|skipIf|skipUnless|expectedFailure)([^A-Za-z0-9_]|$)|\.skipTest\(|^[[:space:]]*#[[:space:]]*(async[[:space:]]+)?def[[:space:]]+test_'
 rs_re='#\[[[:space:]]*ignore|^[[:space:]]*//+[[:space:]]*#\[([a-z_]+::)?test'
 
 errors=0
@@ -27,6 +28,7 @@ while IFS=$'\t' read -r file line text; do
     *.ts|*.tsx|*.mts|*.cts|*.js|*.jsx|*.mjs|*.cjs) re="$ts_re" ;;
     *.go) re="$go_re" ;;
     *.rs) re="$rs_re" ;;
+    *.py) re="$py_re" ;;
     *) continue ;;
   esac
   if [[ "$text" =~ $re ]]; then
