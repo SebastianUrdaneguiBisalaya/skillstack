@@ -82,7 +82,7 @@ Rules:
 - One issue, one branch, one PR.
 - Run the validators before committing.
 - Check whether the change needs a `CHANGELOG.md` entry and a new tag (section 8).
-- Do not commit or push unless asked; do not touch unrelated files.
+- For an approved issue, commit, push its branch and open the PR without asking (never merge). Do not touch unrelated files.
 
 ## 8. Changelog and versions
 
