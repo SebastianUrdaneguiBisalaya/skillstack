@@ -4,6 +4,11 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-04
+
+### Fixed
+- `github` skill: the sandbox setup allows only the listed `gh` commands instead of `gh *`.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added
