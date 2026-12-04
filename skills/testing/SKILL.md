@@ -33,9 +33,11 @@ The agent that wrote the code tends to fit the tests to it. This skill tests fro
 
 Use what the project already has. Installing a dependency requires the user's approval.
 
-- TypeScript: `bun test` in Bun projects, otherwise Vitest. Frontend tests use Happy DOM, never Playwright.
-- Go: the native `testing` package.
-- Rust: the native `cargo test`.
+- TypeScript: `bun test` in Bun projects, otherwise Vitest. Frontend tests use Happy DOM, never Playwright. See `references/typescript.md`.
+- Go: the native `testing` package. See `references/go.md`.
+- Rust: the native `cargo test`. See `references/rust.md`.
+
+Read only the reference for the project's language, before writing tests.
 
 ## Hard rules
 
