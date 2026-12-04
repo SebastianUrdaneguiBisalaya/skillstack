@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Propose and run adversarial tests from an isolated context (TypeScript, Go, Rust), writing versioned reports to testing/. Use when the user asks for tests, or to propose tests after a long feature and wait for the user to confirm.
+description: Propose and run adversarial tests from an isolated context (TypeScript, Go, Rust, Python), writing versioned reports to testing/. Use when the user asks for tests, or to propose tests after a long feature and wait for the user to confirm.
 ---
 
 # Adversarial testing
@@ -38,6 +38,7 @@ Use what the project already has. Installing a dependency requires the user's ap
 - TypeScript: `bun test` in Bun projects, otherwise Vitest. Frontend tests use Happy DOM, never Playwright. See `references/typescript.md`.
 - Go: the native `testing` package. See `references/go.md`.
 - Rust: the native `cargo test`. See `references/rust.md`.
+- Python: pytest. See `references/python.md`.
 
 Read only the reference for the project's language, before writing tests.
 
@@ -48,7 +49,7 @@ Run them from the project root, by the skill's relative path (for example `.clau
 ## Hard rules
 
 - The tester changes **only test files**, never production code.
-- NEVER weaken, delete, skip or focus a test (`.skip`, `.only`, `t.Skip`, `#[ignore]`) to make it pass. A failing test is a finding.
+- NEVER weaken, delete, skip or focus a test (`.skip`, `.only`, `t.Skip`, `#[ignore]`, `pytest.mark.skip`) to make it pass. A failing test is a finding.
 - Expected values come from the contract, never from what the code returns today.
 - Reports are versioned in git (never in `.gitignore`), one file per run. Never overwrite or edit a past report.
 - Do not reread the whole history: read the index `testing/README.md` and open only the relevant reports.

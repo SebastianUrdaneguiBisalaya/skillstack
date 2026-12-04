@@ -33,6 +33,7 @@ is_test_path() {
     *_test.go) return 0 ;;
     *.test.ts|*.test.tsx|*.test.mts|*.test.cts|*.test.js|*.test.jsx|*.test.mjs|*.test.cjs) return 0 ;;
     *.spec.ts|*.spec.tsx|*.spec.mts|*.spec.cts|*.spec.js|*.spec.jsx|*.spec.mjs|*.spec.cjs) return 0 ;;
+    test_*.py|*/test_*.py|*_test.py|conftest.py|*/conftest.py) return 0 ;;
     tests/*|*/tests/*|test/*|*/test/*|testdata/*|*/testdata/*) return 0 ;;
     __tests__/*|*/__tests__/*|__fixtures__/*|*/__fixtures__/*|__mocks__/*|*/__mocks__/*) return 0 ;;
   esac
@@ -44,6 +45,7 @@ is_config_path() {
     package.json|bun.lock|bun.lockb|bunfig.toml|package-lock.json|pnpm-lock.yaml|yarn.lock) return 0 ;;
     vitest.config.*|vite.config.*|jest.config.*|tsconfig*.json) return 0 ;;
     go.mod|go.sum|Cargo.toml|Cargo.lock|nextest.toml) return 0 ;;
+    pyproject.toml|requirements*.txt|setup.py|setup.cfg|poetry.lock|uv.lock|Pipfile|Pipfile.lock|tox.ini|pytest.ini|noxfile.py) return 0 ;;
   esac
   return 1
 }

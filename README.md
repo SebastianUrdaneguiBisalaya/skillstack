@@ -9,7 +9,7 @@ A personal hub of agent skills, designed for my own workflow and installable int
 | Skill | What it does |
 | --- | --- |
 | `github` | Sizes a task, splits it into issues, works one branch per issue, and opens PRs that the user merges. Never merges, never adds agent attribution. |
-| `testing` | Proposes tests by relevance and, once confirmed, runs adversarial tests from an isolated context (TypeScript, Go, Rust). Writes versioned reports to `testing/`. |
+| `testing` | Proposes tests by relevance and, once confirmed, runs adversarial tests from an isolated context (TypeScript, Go, Rust, Python). Writes versioned reports to `testing/`. |
 
 List them any time with `./install.sh --list`.
 
@@ -42,7 +42,7 @@ curl -fsSL https://raw.githubusercontent.com/SebastianUrdaneguiBisalaya/skillsta
 Without arguments (`... | bash`) it asks which skills and agents to install. By default it installs the **latest tag** (falls back to `main` if there are none); every run refreshes to the latest version. Pin a version with `--version`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SebastianUrdaneguiBisalaya/skillstack/main/install.sh | bash -s -- github --agents claude --version v0.4.0
+curl -fsSL https://raw.githubusercontent.com/SebastianUrdaneguiBisalaya/skillstack/main/install.sh | bash -s -- github --agents claude --version v0.5.0
 ```
 
 Versions are listed in `CHANGELOG.md`. Read `install.sh` before piping it to `bash`.

@@ -4,6 +4,11 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-04
+
+### Added
+- `testing` skill: Python support: `references/python.md` (pytest by default) and Python in the guard scripts.
+
 ### Changed
 - `github` skill: for an approved issue, commit, push the branch and open the PR without asking. Merging stays with the user.
 
