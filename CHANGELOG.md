@@ -4,6 +4,8 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
 ### Added
 - `testing` skill: adversarial testing workflow with prioritization, isolated context, limits, and contract, report and index templates.
 - `testing` skill: TypeScript, Go and Rust references with tooling, good practices and adversarial techniques.
