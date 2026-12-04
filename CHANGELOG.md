@@ -7,6 +7,7 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 ### Added
 - `testing` skill: adversarial testing workflow with prioritization, isolated context, limits, and contract, report and index templates.
 - `testing` skill: TypeScript, Go and Rust references with tooling, good practices and adversarial techniques.
+- `testing` skill: guard scripts `check-changed-files.sh`, `check-skipped-tests.sh`, `run-tests.sh` (120 s limit) and `validate-report.sh`.
 
 ## [0.3.1] - 2026-12-04
 

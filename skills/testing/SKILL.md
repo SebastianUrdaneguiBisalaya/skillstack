@@ -16,10 +16,12 @@ The agent that wrote the code tends to fit the tests to it. This skill tests fro
 
 1. **Prioritize.** List the candidate functions and classify them as high, medium or low with `references/prioritization.md`. Do not test everything. Show the proposal in the chat (format below) and **wait for confirmation**. Write nothing before that.
 2. **Write the contract** with `templates/contract.md`, only from what the user stated, the issue and the public signatures. No implementation details, no current outputs copied as expected values. If something is ambiguous, ask the user.
-3. **Isolate.** Start a new context with no conversation history (a subagent) and give it only: the contract, the paths of the code under test, and this skill. If the agent cannot start subagents, save the contract to a temporary file and ask the user to open a new session with it.
-4. **Attack.** The tester writes its cases from the contract **before** reading the implementation, then tries to make the code fail: boundaries, invalid and malicious input, empty and huge values, error paths of dependencies, concurrency and ordering, repeated calls.
-5. **Run** the tests with the project's runner and a 120 second timeout.
-6. **Report.** Write `testing/YYYY-MM-DD-<slug>.md` at the project root from `templates/report.md` (add `-2`, `-3` if the name exists) and add one row to `testing/README.md` following `templates/testing-index.md`. Answer in the chat only with the summary (format below).
+3. **Isolate.** Commit or stash the feature work first, then note the current commit as the base (`git rev-parse HEAD`). Start a new context with no conversation history (a subagent) and give it only: the contract, the paths of the code under test, and this skill. If the agent cannot start subagents, save the contract to a temporary file and ask the user to open a new session with it.
+4. **Attack.** The tester writes its cases from the contract **before** reading the implementation, then tries to make the code fail: boundaries, invalid and malicious input, empty and huge values, error paths of dependencies, concurrency and ordering, repeated calls. When it finishes, both guards must pass:
+   - `scripts/check-changed-files.sh --base <base>`: only tests and reports changed. Add `--allow <path>` only for files the user approved (for example `package.json`).
+   - `scripts/check-skipped-tests.sh --base <base>`: no skipped or focused tests were added.
+5. **Run** the tests only through `scripts/run-tests.sh -- <test command>`, which stops the run after 120 seconds (exit code 124).
+6. **Report.** Write `testing/YYYY-MM-DD-<slug>.md` at the project root from `templates/report.md` (add `-2`, `-3` if the name exists) and add one row to `testing/README.md` following `templates/testing-index.md`. `scripts/validate-report.sh testing/<file>.md` must pass. Answer in the chat only with the summary (format below).
 7. **Bugs.** Report them and ask whether to create an issue to fix them. Do not fix the code and do not create the issue without a yes. If the `github` skill is installed, create it with that skill.
 
 ## Limits
@@ -38,6 +40,10 @@ Use what the project already has. Installing a dependency requires the user's ap
 - Rust: the native `cargo test`. See `references/rust.md`.
 
 Read only the reference for the project's language, before writing tests.
+
+## Scripts
+
+Run them from the project root, by the skill's relative path (for example `.claude/skills/testing/scripts/run-tests.sh -- bun test`), each as its own command. Fix every error they print before going on; never edit them to make a check pass.
 
 ## Hard rules
 
