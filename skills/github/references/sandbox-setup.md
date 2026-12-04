@@ -18,7 +18,20 @@ Merge this into the project's `.claude/settings.local.json`:
   },
   "permissions": {
     "allow": [
-      "Bash(gh *)",
+      "Bash(gh issue create *)",
+      "Bash(gh issue view *)",
+      "Bash(gh issue list *)",
+      "Bash(gh issue edit *)",
+      "Bash(gh issue comment *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr status *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr comment *)",
+      "Bash(gh pr edit *)",
+      "Bash(gh repo view *)",
       "Bash(git push *)",
       "Bash(git pull *)",
       "Bash(git fetch *)",
@@ -45,7 +58,8 @@ Merge this into the project's `.claude/settings.local.json`:
 ## Limits
 
 - The deny list matches command text, so it is not exhaustive. Other spellings (for example `git push origin HEAD:main`, `--force-with-lease`, or a trailing `-f`) can get through.
-- `Bash(gh *)` also allows, unprompted and unsandboxed, commands the skill forbids (for example `gh api` or `gh repo delete`). For a tighter setup, replace it with one entry per command in `allowed-gh-commands.md`.
+- `allow` lists only the commands in `allowed-gh-commands.md`. `excludedCommands` still has `gh *`, so any other `gh` command also runs unsandboxed; it is just not auto-approved by this list.
+- `gh issue create` and `gh pr create` are allowed here, but the skill still requires `create-issue.sh` / `create-pr.sh`.
 - The skill's hard rules apply regardless. Branch protection on `main` is the reliable server-side guard.
 
 ## Run commands alone
