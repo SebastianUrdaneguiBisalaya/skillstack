@@ -4,6 +4,8 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-04
+
 ### Added
 - `testing` skill: Python support: `references/python.md` (pytest by default) and Python in the guard scripts.
 
