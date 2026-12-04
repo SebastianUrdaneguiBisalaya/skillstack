@@ -41,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/SebastianUrdaneguiBisalaya/skillsta
 Without arguments (`... | bash`) it asks which skills and agents to install. By default it installs the **latest tag** (falls back to `main` if there are none); every run refreshes to the latest version. Pin a version with `--version`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SebastianUrdaneguiBisalaya/skillstack/main/install.sh | bash -s -- github --agents claude --version v0.1.0
+curl -fsSL https://raw.githubusercontent.com/SebastianUrdaneguiBisalaya/skillstack/main/install.sh | bash -s -- github --agents claude --version v0.3.0
 ```
 
 Versions are listed in `CHANGELOG.md`. Read `install.sh` before piping it to `bash`.
@@ -116,6 +116,10 @@ Only the agents you select get a folder; `.agents` is always created. On Git Bas
 ### Use it
 
 Open the project in your agent (Claude Code, Codex, Cursor, Gemini) and ask for work, for example: "add X to the project". The `github` skill sizes the task, creates the issues, works one branch per issue and opens a PR. You review and merge; the agent never merges.
+
+### Claude Code sandbox
+
+With the Bash sandbox enabled, `git push`/`pull`/`fetch` and `gh` need extra settings. See [`sandbox-setup.md`](skills/github/references/sandbox-setup.md).
 
 ### Update and uninstall
 
