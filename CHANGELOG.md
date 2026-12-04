@@ -4,6 +4,16 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+### Added
+- `github` skill: Claude Code sandbox support (hard rule in `SKILL.md`, `references/sandbox-setup.md`, hint in `create-pr.sh` / `create-issue.sh`).
+
+### Changed
+- `github` skill: update `main` with `git pull origin main`.
+
+## [0.2.0] - 2026-11-21
+
 ### Added
 - `github` skill: allow `gh issue comment`, `gh pr diff`, `gh pr comment`, and `gh pr edit`.
 
