@@ -4,6 +4,8 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-05
+
 ### Changed
 - With Claude, skills delegate to subagents with a specific model: `github` (issues, commits, pull requests) to Haiku; `testing` (tester) and `planning` (ideas) to Sonnet.
 
