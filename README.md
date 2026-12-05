@@ -43,7 +43,7 @@ curl -fsSL https://raw.githubusercontent.com/SebastianUrdaneguiBisalaya/skillsta
 Without arguments (`... | bash`) it asks which skills and agents to install. By default it installs the **latest tag** (falls back to `main` if there are none); every run refreshes to the latest version. Pin a version with `--version`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SebastianUrdaneguiBisalaya/skillstack/main/install.sh | bash -s -- github --agents claude --version v0.6.0
+curl -fsSL https://raw.githubusercontent.com/SebastianUrdaneguiBisalaya/skillstack/main/install.sh | bash -s -- github --agents claude --version v0.7.0
 ```
 
 Versions are listed in `CHANGELOG.md`. Read `install.sh` before piping it to `bash`.
