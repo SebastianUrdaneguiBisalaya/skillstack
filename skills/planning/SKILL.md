@@ -22,6 +22,16 @@ Turn an idea into a plan that starts small: the minimal product that already add
 8. **Answer** in the chat with the summary (format below) and wait.
 9. **Issues.** Only when the user confirms, and only if the project repository exists: create the minimal product issues with the `github` skill, then write their numbers in the Issues table of `plan.md`. Without a repository, the issues stay listed in `plan.md`.
 
+## Model (Claude only)
+
+Work on the idea in a subagent with `model: sonnet`. Do not change the session model.
+
+- The subagent does the writing and research of steps 1 and 3 to 7. The main agent talks to the user: the questionnaire (step 2), the answer (step 8) and the confirmation (step 9).
+- The subagent does not see the conversation: pass it this skill, the user's idea in their words, the answers and the plan folder.
+- It follows every rule of this skill.
+
+Agents other than Claude, or without subagents, do these steps themselves.
+
 ## Scripts
 
 Run them from the project root, by the skill's relative path (for example `.claude/skills/planning/scripts/validate-plan.sh planning/<folder>`), each as its own command.
