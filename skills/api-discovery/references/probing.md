@@ -22,8 +22,9 @@ Start with the smallest valid request. Then change **one thing at a time**.
 - A field is required or non-null only if the documentation says so and the responses agree. Otherwise list what was observed.
 - Do not look for rate limits by flooding the API. Record documented limits as `unverified` and limit headers as `verified`.
 - A documented behavior that differs from the real one is written as observed, with the difference in `README.md`.
+- `scripts/request.sh` does not follow redirects: probe the `Location` as a new request.
 - Log each request in `probes.md` with secrets replaced by `<redacted>`.
 
 ## Examples
 
-Save one example per operation in `examples/`. Keep the structure, cut long lists to 2 items, and replace personal data with fake values of the same format.
+Save one example per operation in `examples/`. Keep the structure, cut long lists to 2 items, and replace personal data: emails with `user@example.com`, ID and phone digits with zeros, names with invented ones. Redacted values are `<redacted>`.
