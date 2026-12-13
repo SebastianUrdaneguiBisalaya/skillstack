@@ -4,10 +4,12 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-13
+
 ### Added
-- `api-discovery` skill: optional network capture with Playwright for sites without documentation.
 - `api-discovery` skill: workflow to turn API docs or an undocumented site into specs where every item is verified or unverified, with discovery, probing and API key guides and output templates.
 - `api-discovery` skill: scripts that enforce safe requests, detect secrets and personal data, validate the output and replay the examples against the spec.
+- `api-discovery` skill: optional network capture with Playwright for sites without documentation.
 
 ## [0.7.0] - 2026-12-05
 
