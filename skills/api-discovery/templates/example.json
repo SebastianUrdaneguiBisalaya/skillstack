@@ -1,0 +1,6 @@
+{
+  "operationId": "<operationId>",
+  "checked": "<YYYY-MM-DD>",
+  "request": { "method": "GET", "url": "<url without secrets>", "headers": {} },
+  "response": { "status": 200, "headers": { "content-type": "<type>" }, "body": {} }
+}
