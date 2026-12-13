@@ -4,6 +4,9 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Added
+- `api-discovery` skill: workflow to turn API docs or an undocumented site into specs where every item is verified or unverified, with discovery, probing and API key guides and output templates.
+
 ## [0.7.0] - 2026-12-05
 
 ### Changed

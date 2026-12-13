@@ -1,0 +1,30 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "<source>", "version": "<YYYY-MM-DD checked>" },
+  "servers": [{ "url": "<base URL>" }],
+  "paths": {
+    "/<path>": {
+      "get": {
+        "operationId": "<verbNoun>",
+        "summary": "<one line>",
+        "x-status": "<verified | unverified>",
+        "x-unverified-reason": "<only when unverified>",
+        "parameters": [
+          {
+            "name": "<name>",
+            "in": "<query | path | header>",
+            "required": false,
+            "schema": { "type": "<type>" },
+            "x-status": "<verified | unverified>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "<one line>",
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    }
+  }
+}
