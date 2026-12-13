@@ -40,13 +40,14 @@ There is no third status. In `openapi.json` use `x-status` and `x-unverified-rea
 
 ## Scripts
 
-Run them from the project root, by the skill's relative path (for example `.claude/skills/api-discovery/scripts/replay.sh api-discovery/<source>`). They need `bash`, `curl` and `jq`.
+Run them from the project root, by the skill's relative path (for example `.claude/skills/api-discovery/scripts/replay.sh api-discovery/<source>`). They need `bash`, `curl` and `jq`; `capture.sh` also needs Node and Playwright, which are optional.
 
 | Script | What it enforces |
 | --- | --- |
 | `scripts/request.sh` | Methods, request limits, `429`, keys only to the source's hosts, redaction |
 | `scripts/validate-output.sh` | Required files, statuses, reasons and examples |
 | `scripts/check-sensitive.sh` | No keys, tokens, cookies, emails or ID and phone numbers. Names and addresses are yours to check |
+| `scripts/capture.sh` | Finds the requests of a page: reads only, no cookie or token values, stops on captcha, login or `429` |
 | `scripts/replay.sh` | Live responses still match `openapi.json`. Run it again later to detect changes |
 
 ## Hard rules

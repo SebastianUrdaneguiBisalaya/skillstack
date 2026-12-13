@@ -22,7 +22,7 @@ Use this when there is no documentation, or it is incomplete.
 - Read the HTML and JavaScript files for API paths, base URLs and query builders.
 - Look at what filters, search, pagination and download buttons request.
 - Check open data portals linked from the site (for example CKAN: `/api/3/action/package_list`).
-- If the agent has a browser tool, use the page and record the data requests it makes. Do not install anything without the user's approval.
+- Record the requests the page makes with `scripts/capture.sh`, following `references/capture.md`. Do not install anything without the user's approval.
 
 Then reproduce each request with `curl` and remove headers and cookies one at a time to find which are required.
 
