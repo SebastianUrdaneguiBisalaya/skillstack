@@ -6,7 +6,7 @@
 """List every PDF and classify each page as digital, scanned or mixed.
 
 Usage: inventory.py <pdf-or-folder>... [--out markdown-output]
-Writes <out>/.work/<name>/manifest.json. Safe to re-run.
+Writes <out>/.work/<name>/manifest.json and <out>/.work/errors.json. Safe to re-run.
 """
 import argparse
 import json
@@ -112,6 +112,8 @@ def main() -> int:
         counts = {t: sum(1 for p in pages if p["type"] == t) for t in ("digital", "scanned", "mixed")}
         print(f"{name}: {len(pages)} pages ({', '.join(f'{v} {k}' for k, v in counts.items())})")
 
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "errors.json").write_text(json.dumps(errors, indent=2) + "\n")
     for error in errors:
         print(f"ERROR {error}", file=sys.stderr)
     print(f"{len(taken)} PDF(s) listed in {work}/, {len(errors)} error(s)")
