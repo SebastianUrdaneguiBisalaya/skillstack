@@ -4,6 +4,9 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Added
+- `pdf-to-markdown` skill: workflow to convert digital and scanned PDFs into one Markdown file each, with fidelity rules, a transcription guide and an output template.
+
 ## [0.8.0] - 2026-12-13
 
 ### Added

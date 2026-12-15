@@ -12,6 +12,7 @@ A personal hub of agent skills, designed for my own workflow and installable int
 | `testing` | Proposes tests by relevance and, once confirmed, runs adversarial tests from an isolated context (TypeScript, Go, Rust, Python). Writes versioned reports to `testing/`. |
 | `planning` | Turns an idea into a plan: questionnaire, similar products with features and pricing, added value, a build verdict, a minimal first version and the list of issues. Writes versioned documents to `planning/`. |
 | `api-discovery` | Turns API docs, or a site without them, into specs proven with real requests, marking the rest as unverified. Writes to `api-discovery/`. |
+| `pdf-to-markdown` | Converts digital and scanned PDFs to Markdown, marking what cannot be read instead of guessing. Writes to `markdown-output/`. |
 
 List them any time with `./install.sh --list`.
 
