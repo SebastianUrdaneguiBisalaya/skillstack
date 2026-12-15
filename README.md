@@ -32,6 +32,7 @@ On Git Bash, `ln -s` creates copies instead of symlinks unless Windows developer
 ### Requirements
 
 - `bash` (macOS or Linux), `git`
+- To use the `pdf-to-markdown` skill: [`uv`](https://docs.astral.sh/uv/) (it installs PyMuPDF, AGPL licensed, on the first run)
 - To use the `github` skill: [`gh`](https://cli.github.com/) installed and authenticated (`gh auth login`)
 
 ### Quick install (no clone)

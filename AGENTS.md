@@ -37,7 +37,7 @@ Rules:
 - `description` states what the skill does and when to trigger it, in one or two sentences.
 - `SKILL.md` stays short (under ~500 lines): workflow and hard rules only. Move detail to `references/` and link it.
 - Prefer **enforcement over prose**: whenever a rule can be checked, ship a script in `scripts/` that checks it and prints clear, actionable errors (what is wrong, where, how to fix). Exit non-zero on failure.
-- Scripts are POSIX/bash, `set -euo pipefail`, no non-standard dependencies, safe to re-run.
+- Scripts are POSIX/bash (`set -euo pipefail`, no non-standard dependencies) or, when bash cannot do the job, Python run with `uv` that declares its pinned dependency ranges inline (PEP 723). All are safe to re-run.
 - Hard prohibitions are stated explicitly and, where possible, enforced by a guard script.
 - Templates are mandatory formats; agents fill them, never improvise structure.
 - Never invent requirements: use only what the user said.
