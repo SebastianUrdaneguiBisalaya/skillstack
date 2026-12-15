@@ -7,6 +7,7 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 ### Added
 - `pdf-to-markdown` skill: workflow to convert digital and scanned PDFs into one Markdown file each, with fidelity rules, a transcription guide and an output template.
 - `pdf-to-markdown` skill: Python scripts that classify every page, extract digital text and render the pages to be read as images.
+- `pdf-to-markdown` skill: completeness validator and a conversion report with statistics and everything not detected.
 
 ## [0.8.0] - 2026-12-13
 

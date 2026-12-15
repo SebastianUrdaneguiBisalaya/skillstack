@@ -15,8 +15,9 @@ Only PDF files are accepted. For Word or other formats, ask the user to convert 
 2. **Inventory.** Run `scripts/inventory.py <pdf-or-folder>...`. It classifies each page as `digital` (selectable text), `scanned` (read from the image; any earlier OCR layer is ignored) or `mixed` (selectable text plus charts, diagrams or images).
 3. **Extract and read.** Run `scripts/extract.py markdown-output/.work/<name>...`, then read every page, following `references/transcription.md`.
 4. **Write** one Markdown file per PDF from `templates/document.md`.
-5. **Check.** Every page of the PDF has its page marker, in order. For scanned pages, read them a second time, independently, and mark whatever the two readings disagree on.
-6. **Answer** in the chat with the summary (format below).
+5. **Check.** For scanned pages, read them a second time, independently, and mark whatever the two readings disagree on. Then run `scripts/validate.py` and fix what it reports from the PDF; never edit a script to make it pass.
+6. **Report.** Run `scripts/report.py`, which writes `markdown-output/report.md` from `templates/report.md`.
+7. **Answer** in the chat with the summary (format below).
 
 For long documents, give page batches to subagents, if the agent has them. Pass each one the hard rules and `references/transcription.md`: it does not see the conversation.
 
@@ -25,6 +26,8 @@ For long documents, give page batches to subagents, if the agent has them. Pass 
 ```
 markdown-output/
   <document-name>.md     # one per PDF, from templates/document.md
+  report.md              # statistics and everything not detected
+  .work/errors.json      # files rejected by the last inventory
   .work/<document-name>/
     manifest.json        # source PDF and type of every page
     pages/               # page-0001.txt (extracted text), page-0001.png (page image)
@@ -40,6 +43,8 @@ Run them from the project root, by the skill's relative path (for example `.clau
 | --- | --- |
 | `scripts/inventory.py` | Lists PDFs, rejects other formats, classifies every page |
 | `scripts/extract.py` | Writes the digital text and the page images; `--page` with `--region` zooms in |
+| `scripts/validate.py` | Every page present, typed and not empty, Mermaid blocks closed, no number of the digital text lost |
+| `scripts/report.py` | Writes the report with statistics and the list of gaps |
 
 ## Hard rules
 
@@ -54,7 +59,9 @@ Run them from the project root, by the skill's relative path (for example `.clau
 
 ```
 Files: <n> converted, <n> failed
-Pages: <n> total, <n> with content not detected
+Pages: <n> total, <n> with content not detected (<percent>)
 Not detected: <n> fragments
-Output: markdown-output/
+Report: markdown-output/report.md
 ```
+
+`report.py` prints these lines. Copy them; do not count by hand.
