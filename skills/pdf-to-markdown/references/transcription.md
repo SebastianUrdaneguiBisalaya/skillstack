@@ -2,6 +2,16 @@
 
 How to turn one page into Markdown.
 
+## Sources per page
+
+| Type | Read |
+| --- | --- |
+| `digital` | `page-NNNN.txt`. Copy the text exactly; never retype it from memory |
+| `scanned` | `page-NNNN.png` |
+| `mixed` | `page-NNNN.txt` for the text, `page-NNNN.png` for structure, charts, diagrams and images, and for text that exists only in the image |
+
+If the text of a digital page does not show its structure (for example a table without borders), render it: `scripts/extract.py <work> --page N`.
+
 ## Text
 
 - Keep the reading order. In multi-column pages, finish one column before the next.
@@ -37,6 +47,6 @@ Diagrams that connect shapes (flowcharts, organization charts, Visio drawings) b
 
 ## Reading page images
 
-- If text is small or faint, render that region at a higher resolution and read it again before marking it.
+- If text is small or faint, zoom in before marking it: `scripts/extract.py <work> --page N --region 0,50,100,75` (x0,y0,x1,y1 in percent of the page).
 - Names, amounts, dates, identifiers and legal references are read character by character. One doubtful character makes the whole value `[NOT DETECTED: <what>]`.
 - Context never settles a doubt: a likely word is still a guess.
